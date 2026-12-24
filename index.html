@@ -2630,14 +2630,30 @@ let suggested=1, fixed=null, lastInput='', requestSerial=0, timer;
 const input=$('#request');
 const modelAssets={"files": {"bge": {"file": "bge-f6e3d2216c9d.bin", "raw": 23902398, "size": 14295315}, "wasm": {"file": "wasm-ad64341b75d8.bin", "raw": 12361745, "size": 3140838}, "forest": {"file": "forest-4bfa9749f176.bin", "raw": 3844880, "size": 3162958}, "features": {"file": "features-b12619ec117d.bin", "raw": 4241192, "size": 3872158}}, "worker": "predict-6ee95cf69f34.js"};
 const embeddedModel=document.getElementById('fa-embedded-model');
-let worker,ready=false,timeout,progressLabel='';
+let worker,ready=false,timeout,estimateTimer,slowLoad=false,progressLabel='';
+// A slow transfer can continue as long as the worker reports new progress.
+function armStallTimer(){
+ clearTimeout(timeout);
+ timeout=setTimeout(stopEngine,120000);
+}
+function clearModelTimers(){
+ clearTimeout(timeout);
+ clearTimeout(estimateTimer);
+ slowLoad=false;
+}
+function showPendingEstimate(){
+ const text=input.value.trim();
+ if(!text||ready||!worker)return;
+ display(text,null,'模型下载中');
+ $('#explanation').textContent=fallback(text)[1]+'。模型加载完成后会自动更新结果。';
+}
 function progress(message){
  progressLabel=message;
  if(!input.value.trim()||lastInput)return;
  for(const id of ['#engine','#quickState','#instantMode'])$(id).textContent=message;
 }
 function stopEngine(){
- clearTimeout(timeout);
+ clearModelTimers();
  if(worker)worker.terminate();
  worker=null;ready=false;
  if(input.value.trim())display(input.value.trim(),null,'加载失败');
@@ -2650,14 +2666,16 @@ function startEngine(){
   if(packed)objectURL=URL.createObjectURL(new Blob([packed.js],{type:'text/javascript'}));
   worker=new Worker(objectURL||modelAssets.worker,{type:packed?'classic':'module',name:'FA · 模型路由'});
   worker.onerror=stopEngine;
-  timeout=setTimeout(stopEngine,120000);
+  armStallTimer();
+  estimateTimer=setTimeout(()=>{slowLoad=true;showPendingEstimate()},120000);
   progress(packed?'正在载入模型':'加载模型 · 0%');
   worker.onmessage=({data})=>{
    if(data.percent!==undefined){
+    armStallTimer();
     progress(data.percent===100?'正在启动模型':'加载模型 · '+data.percent+'%');
     return;
    }
-   if(data.ready){clearTimeout(timeout);ready=true;progress('浏览器推理中');return}
+   if(data.ready){clearModelTimers();ready=true;progress('浏览器推理中');return}
    if(data.id!==undefined&&data.id!==requestSerial)return;
    if(data.failure){stopEngine();return}
    if(data.result){
@@ -2675,7 +2693,8 @@ function inferLatest(){
  if(!text)return;
  startEngine();
  if(worker){
-  progress(ready?'浏览器推理中':progressLabel);
+  if(slowLoad)showPendingEstimate();
+  else progress(ready?'浏览器推理中':progressLabel);
   worker.postMessage({text,id:requestSerial});
  }
 }
