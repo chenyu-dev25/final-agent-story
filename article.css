@@ -1,0 +1,129 @@
+/* The article and the slideshow share the original controls and illustrations. */
+html:not([data-article]) .articleOnly{display:none!important}
+#storySwitch{white-space:nowrap;color:var(--accent);font-weight:500;gap:6px}
+#storySwitch:hover{text-decoration:underline;text-underline-offset:5px}
+[data-article] #essay{--book:min(640px,calc(100vw - 64px));--body-size:clamp(16px,15.745px + .06536vw,18px);--art-gap:40px}
+[data-article] #story{background:none}
+[data-article] #theater,[data-article] .pager{display:none}
+[data-article] #essay .layout{display:block;width:100%}
+[data-article] #narrative{padding:0}
+[data-article] #narrative .chapter{display:flow-root;margin:0;padding:0;min-height:0;border:none}
+[data-article] #essay .prose{
+ width:var(--book);margin:auto;
+ color:#211f1b;font:400 var(--body-size)/1.53 var(--serif);
+ letter-spacing:normal;text-align:left;overflow-wrap:break-word;
+}
+[data-article] #essay .prose p{font:inherit;margin:1em 0 0;line-break:strict}
+[data-article] #essay .prose a{display:inline;text-decoration:underline;text-underline-offset:.17em;text-decoration-color:#867568;text-decoration-thickness:1px}
+[data-article] #essay .prose a:hover{color:var(--accent);text-decoration-color:currentColor}
+[data-article] #essay .prose code{font-size:.86em;letter-spacing:-.02em;color:#743920;background:#f2eee6;padding:.06em .25em;border-radius:3px}
+[data-article] #essay .prose h2{
+ font:600 max(15px,1em)/1.3 var(--serif);margin:2em 0 0;letter-spacing:0;text-wrap:pretty;
+}
+[data-article] #essay .prose h2.division{font-size:1.45em;letter-spacing:-.02em}
+[data-article] #preface{padding:96px 0 0;display:flow-root}
+[data-article] #afterword{padding-bottom:96px;display:flow-root}
+[data-article] #essay #afterword .prose h2{font-size:1.44em;margin-top:1.25em}
+[data-article] #afterword p:last-child{font-weight:600}
+[data-article] #essay .copy{margin:var(--art-gap) auto;max-width:700px;width:min(92%,700px)}
+[data-article] #essay .copy>:is(.kicker,h2,p,.go,.morningHint),[data-article] #workflowIntro,
+[data-article] #essay #arrival .copy,[data-article] #essay #inbox .copy,[data-article] #essay #hub .copy,
+[data-article] #essay #related .copy>.more,[data-article] #essay #result .copy>.actions,
+[data-article] #essay #finish .copy>.actions{display:none}
+[data-article] #essay .copy .actions{justify-content:center}
+[data-article] #essay .copy .more{margin-top:14px;line-height:1.55;font-size:14px;min-height:30px}
+[data-article] #essay .copy>.seg{margin:0 auto 18px}
+[data-article] #essay .copy .inlineArt{margin:0 auto}
+[data-article] #essay .copy .inlineArt .scene,[data-article] .inlineArt #layerTargets button,[data-article] .inlineArt .scene .morningInbox{pointer-events:auto;opacity:1}
+[data-article] #essay .inlineArt .scene:is([data-for=arrival],[data-for=finish]){pointer-events:none}
+[data-article] #essay .copy #workflowNote{display:block;font:400 14px/1.5 var(--sans);color:#625e57;min-height:0;max-width:100%;margin:15px 0 0;text-align:center}
+[data-article] #essay #workflow .copy>.more{display:none}
+[data-article] #essay #introPortrait{width:92%;max-width:530px;aspect-ratio:760/590;margin:var(--art-gap) auto}
+[data-article] #essay #finish .copy{max-width:530px}
+[data-article] #essay #queue .copy{text-align:center}
+[data-article] #queue .inlineArt{text-align:initial}
+[data-article] #queue #release{margin-top:8px}
+[data-article] #essay #result .copy #deliveryCopy{display:block;text-align:center;margin:15px auto 0;max-width:100%;font:14px/1.65 var(--sans)}
+[data-article] #result .copy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+[data-article] #result .inlineArt{flex:none}
+[data-article] #result .copy #deliveryCopy{order:2;flex-basis:100%}
+[data-article] #result .copy>.more{order:3}
+[data-article] #essay .appPreview{margin:var(--art-gap) auto;width:min(92%,1096px);font-family:var(--sans)}
+[data-article] #essay .appPreview>figcaption{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font-size:13px;line-height:1.6;color:#6a655e;margin:19px auto 0;padding:0 2px}
+[data-article] #essay .appPreview>figcaption b{color:#39362e;font-weight:500}
+[data-article] #essay .appPreview>figcaption button{margin-left:auto;color:#a43e1e}
+[data-article] .appPreview>figcaption button:hover{text-decoration:underline;text-underline-offset:4px}
+[data-article] #essay .appPreview .sepDot{padding:0 3px}
+[data-article] .appPreview:target{scroll-margin-top:88px}
+@media(min-width:801px){
+ [data-article] #introPortrait:target{scroll-margin-top:calc(var(--bar) + 10px)}
+ [data-article] .inlineArt{position:relative;aspect-ratio:760/590;container-type:inline-size;isolation:isolate;width:100%}
+ [data-article] .inlineArt canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+ [data-article] .inlineArt .ico.claude{stroke:none}
+ [data-article] #essay #trial .copy{
+   width:min(92%,1120px);max-width:none;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);gap:0 4%;align-content:center;
+   grid-template-rows:1fr auto auto 1fr;
+ }
+ [data-article] #trial .copy>*{grid-column:1}
+ [data-article] #trial .copy .inlineArt{grid-column:2;grid-row:1/5;align-self:center}
+ [data-article] #trial #samples{align-self:end;margin-top:0}
+ [data-article] #trial #trialHint{align-self:end}
+ [data-article] #trial #request{height:5em;font-size:17px}
+ [data-article] #essay #trial .actions{align-self:start;justify-content:flex-start}
+ [data-article] #trial #run{height:38px;width:38px}
+ [data-article] #trial #run .ico{width:18px}
+ [data-article] #essay #workflow .copy{max-width:740px;width:min(92%,740px)}
+ [data-article] #essay #result .copy{width:min(88%,760px);max-width:760px}
+ [data-article] #essay #result .inlineArt{margin-top:-20px}
+ [data-article] #essay #result #attempts{position:relative;z-index:2}
+ [data-article] #essay #filter .copy{width:min(88%,740px);max-width:740px}
+ [data-article] #essay #filter .morningInbox{width:100%}
+}
+@media (min-width:801px) and (max-width:1040px){
+ #bar{gap:14px}
+ #bar nav{gap:18px;margin-right:3px}
+ #bar nav a:last-child{display:none}
+}
+@media(max-width:800px){
+ [data-article] #essay{--art-gap:28px;--body-size:16px}
+ [data-article] #preface{padding-top:64px}
+ [data-article] #afterword{padding-bottom:64px}
+ [data-article] #essay .copy{width:var(--width);max-width:530px}
+ [data-article] #essay #introPortrait,[data-article] #essay #finish .copy{width:var(--width);max-width:420px}
+ [data-article] #essay .appPreview{width:min(94%,650px)}
+ [data-article] #essay .appPreview>figcaption{margin:10px 7px 0;font-size:12px;gap:0 8px}
+ [data-article] #essay .appPreview>figcaption button{min-height:36px}
+ [data-article] .howTo{display:none}
+ #storySwitch{font-size:13px;margin-left:auto}
+ html:not([data-article]) #storySwitch{display:none}
+ [data-article] #essay #trial .copy .inlineArt{margin-top:14px}
+ [data-article] #essay #result .copy #deliveryCopy{font-size:13px}
+ [data-article] #bar{padding-inline:max(22px,calc((100% - 640px)/2))}
+}
+@media(max-width:360px){
+ [data-article] #essay{--book:calc(100vw - 44px)}
+ [data-article] #essay .appPreview>figcaption{font-size:11px}
+ #storySwitch svg{display:none}
+}
+@supports(animation-timeline:view()){
+ @media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  [data-article] .inlineArt{animation:article-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 24%}
+  @keyframes article-arrive{from{opacity:.22;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ }
+}
+@media(min-width:801px) and (max-width:960px){
+ [data-article] #bar nav a[href="#faq"]{display:none}
+}
+@media(min-width:801px) and (max-width:880px){
+ [data-article] #bar{width:94vw;gap:12px}
+ [data-article] #bar nav{gap:14px}
+}
+@media(max-width:800px){
+ html:not([data-article]) #bar:has(~ #start .pager[hidden]) #storySwitch{display:inline-flex}
+}
+
+#mobileDesk{display:none}
+@media(max-width:800px){
+ [data-article] #bar #storySwitch{display:none}
+ [data-article] #bar #mobileDesk{display:flex;align-items:center;color:#aa421e;min-height:40px;font:500 13px var(--sans);white-space:nowrap}
+}

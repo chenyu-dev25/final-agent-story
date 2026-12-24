@@ -1,0 +1,130 @@
+.faDesk{--fd-warm:#b6411e;--fd-hair:#e6e4de;--fd-muted:#736f69;container:fd / inline-size;width:100%;max-width:1100px;margin:auto;text-align:left;letter-spacing:normal;color:#232422;font:400 15px/1.5 var(--sans,system-ui);overflow-wrap:anywhere;text-wrap:wrap}
+.faDesk *{box-sizing:border-box}
+.faDesk .fdShell{border:1px solid #d6d3ca;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -16px #40341f29,0 4px 10px -3px #40341f10}
+.faDesk .fdBtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:left;transition:background .15s,border-color .15s;padding:0;touch-action:manipulation}
+.faDesk .fdBtn:focus-visible{outline:2px solid var(--fd-warm);outline-offset:-2px}
+.faDesk .fdI{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;flex:none}
+.faDesk .fdI:is(.fdI-fa,.fdI-dd,.fdI-fs,.fdI-pi,.fdI-codex){fill:currentColor;stroke:none}
+.faDesk .fdI-dd{background:#0b92e9;color:white;border-radius:23%;padding:2px}
+.faDesk .fdTitle,.faDesk .fdBrand,.faDesk .fdLights,.faDesk .fdInboxHead,.faDesk .fdLine,.faDesk .fdName,.faDesk .fdDestination,.faDesk .fdLabel,.faDesk .fdFoot{display:flex;align-items:center;gap:8px}
+.faDesk .fdTitle{height:50px;padding:0 13px 0 19px;border-bottom:1px solid var(--fd-hair);background:linear-gradient(#fcfbf9,#f6f5f1);gap:18px}
+.faDesk .fdLights{gap:7px}
+.faDesk .fdLights i{width:11px;height:11px;border-radius:50%;background:#fa6c61;box-shadow:inset 0 0 0 1px #0001}
+.faDesk .fdLights i+i{background:#f5bc48}
+.faDesk .fdLights i+i+i{background:#52c569}
+.faDesk .fdBrand{font:600 16px/1 FA,var(--sans,system-ui);letter-spacing:-.035em}
+.faDesk .fdI-fa{width:26px;height:16px}
+.faDesk .fdReset{margin-left:auto;font-size:13px;color:#625d55;padding:6px 8px;border-radius:7px}
+.faDesk .fdReset:hover{background:#eceae4}
+.faDesk .fdReset .fdI{width:15px;height:15px}
+.faDesk .fdGrid{display:grid;grid-template-columns:31% minmax(0,1fr);min-height:515px}
+.faDesk .fdInbox{min-width:0;background:#f8f8f5;border-right:1px solid var(--fd-hair);padding:0 11px 16px}
+.faDesk .fdInboxHead{height:63px;padding-inline:13px;font-size:16px;font-weight:600}
+.faDesk .fdInboxHead .fdI{color:var(--fd-warm);width:20px;height:20px}
+.faDesk .fdInboxHead span{font-variant-numeric:tabular-nums;color:#615d57;background:#eae8e2;padding:1px 7px;border-radius:6px;font-size:12px}
+.faDesk .fdRows{display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}
+.faDesk .fdRow{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);padding:13px 14px 14px;border-radius:10px;color:#34312d}
+.faDesk .fdRow:hover{background:#f0eee8}
+.faDesk .fdRow[aria-pressed=true]{background:#f7e7db;color:#8b361c}
+.faDesk .fdLine{font-size:13px;color:var(--fd-muted)}
+.faDesk .fdLine b{font-size:14px;color:#3b3936;font-weight:500}
+.faDesk .fdLine time{margin-left:auto;white-space:nowrap;font-size:12px;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--fd-muted)}
+.faDesk .fdLine>span,.faDesk .fdExcerpt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faDesk .fdSub{font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.faDesk .fdSub span{color:var(--fd-muted);font-size:12px;font-weight:400}
+.faDesk .fdExcerpt{color:var(--fd-muted);font-size:14px}
+.faDesk .fdMain{--fd-pad:clamp(18px,3cqw,34px);min-width:0;display:flex;flex-direction:column}
+.faDesk .fdTop{margin:0 var(--fd-pad);padding:22px 0 18px;border-bottom:1px solid var(--fd-hair)}
+.faDesk .fdName{justify-content:space-between;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.faDesk .fdStatus{flex:none;background:#fcf0e5;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500;color:#a3481d;letter-spacing:.02em}
+.faDesk :is([data-step=done],[data-step=history]) .fdStatus{color:#216958;background:#e7f4ed}
+.faDesk [data-step=skip] .fdStatus{color:#645d56;background:#f1efed}
+.faDesk .fdMeta{margin-top:8px;gap:10px}
+.faDesk .fdMeta time{margin:0}
+.faDesk .fdContent{padding:17px var(--fd-pad);flex:1;display:flex;flex-direction:column}
+.faDesk .fdConversation{flex:1;display:flex;flex-direction:column;justify-content:center;gap:13px}
+.faDesk .fdChat{display:flex;align-items:flex-start;gap:10px;margin-right:7%}
+.faDesk .fdAvatar{width:34px;height:34px;border-radius:11px;background:#deebe9;color:#35685a;display:grid;place-items:center;font-size:15px;font-weight:500;flex-shrink:0}
+.faDesk .fdAvatar[data-who=小周],.faDesk .fdAvatar[data-who=张伟]{background:#dae9f8;color:#2b5278}
+.faDesk .fdAvatar[data-who=小林],.faDesk .fdAvatar[data-who=我]{background:#f4e4d0;color:#8b4b23}
+.faDesk .fdFrom time{font-size:12px;margin-left:5px;font-variant-numeric:tabular-nums}
+.faDesk .fdFrom{color:var(--fd-muted);font-size:13px;margin-bottom:4px}
+.faDesk .fdBubble,.faDesk .fdExcerptFull{padding:10px 14px;background:#f5f4f1;border-radius:3px 12px 12px 12px;line-height:1.65}
+.faDesk .fdMine{flex-direction:row-reverse;text-align:right;margin:0 0 0 7%}
+.faDesk .fdMine .fdBubble{background:#faf1e8;border-radius:12px 3px 12px 12px;text-align:left}
+.faDesk .fdLatest .fdBubble{font-weight:500;background:#f0efeb}
+.faDesk .fdExcerptFull{border-radius:7px;font-size:14px}
+.faDesk .fdLabel{margin:15px 0 8px;font-weight:600;font-size:14px}
+.faDesk .fdOptions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.faDesk .fdOption{justify-content:flex-start;padding:10px 14px;gap:12px;border-radius:9px;border:1px solid var(--fd-hair);width:100%}
+.faDesk .fdOption:hover{border-color:#beb6a9}
+.faDesk .fdRadio{border-radius:50%;width:16px;height:16px;border:1px solid #c4bfb5;flex:none;background:#fff}
+.faDesk .fdOption[aria-pressed=true]{border-color:#d9805d;background:#fff8f2}
+.faDesk .fdOption[aria-pressed=true] .fdRadio{border:5px solid var(--fd-warm)}
+.faDesk .fdOptionBody{display:block;flex:1;min-width:0}
+.faDesk .fdLine strong,.faDesk .fdDestination strong{font-size:15px;color:#2f2d2a;font-weight:600}
+.faDesk .fdQuote{display:block;color:#625d55;font-size:14px;margin-top:4px}
+.faDesk .fdDestination{font-size:14px;color:var(--fd-muted);margin:4px 0 17px}
+.faDesk .fdDestination span{margin-left:auto;font-size:13px}
+.faDesk .fdReport{background:#f8f7f2;border:1px solid #ece8e0;border-radius:10px;padding:18px 24px;color:#5a554d;line-height:1.7;font-size:14px}
+.faDesk .fdReportTitle{color:#2b2924;font:600 22px/1.45 var(--serif,serif);margin:14px 0 7px}
+.faDesk .fdGraph{display:grid;gap:7px;color:#34312c;margin:14px 0}
+.faDesk .fdGraph div{display:flex;gap:12px;align-items:center}
+.faDesk .fdBar{background:#c8bbac;height:13px;border-radius:2px;width:calc((100% - 106px) * var(--n) / 118)}
+.faDesk .fdGraph div+div .fdBar{background:#c35a34}
+.faDesk .fdNotice{display:grid;place-items:center;align-content:center;gap:13px;flex:1;min-height:150px;color:#6e6b64;text-align:center}
+.faDesk .fdNotice .fdI{width:32px;height:32px}
+.faDesk .fdFoot{margin-top:auto;justify-content:flex-end;padding:15px var(--fd-pad) 17px;border-top:1px solid var(--fd-hair)}
+.faDesk .fdFoot .fdBtn{padding:0 17px;font-size:14px;height:39px;border:1px solid #dbd8d0;border-radius:8px;color:#524f4a;white-space:nowrap}
+.faDesk .fdFoot .fdBtn:hover{background:#f6f5f2}
+.faDesk .fdFoot .fdPrimary{background:var(--fd-warm);border-color:var(--fd-warm);color:#fff;font-weight:500}
+.faDesk .fdFoot .fdPrimary:hover{background:#963116}
+.faDesk .fdFoot .fdBack{padding:0 4px;border:0;margin-right:auto}
+.faDesk .fdBack .fdI{transform:rotate(180deg)}
+@container fd (max-width:840px){
+ .faDesk .fdGrid{grid-template-columns:240px minmax(0,1fr)}
+ .faDesk .fdInbox{padding-inline:7px}
+ .faDesk .fdLine{gap:6px}
+ .faDesk .fdRow{padding-inline:10px}
+ .faDesk .fdTop{padding:14px 0}
+ .faDesk .fdContent{padding-block:12px}
+ .faDesk .fdQuote{font-size:13px}
+}
+@container fd (max-width:680px){
+ .faDesk .fdShell{border-radius:12px}
+ .faDesk .fdGrid{display:block;min-height:0}
+ .faDesk .fdTitle{padding:0 9px 0 14px;gap:12px;height:45px}
+ .faDesk .fdLights{gap:4px}
+ .faDesk .fdLights i{width:8px;height:8px}
+ .faDesk .fdBrand{font-size:14px;gap:6px}
+ .faDesk .fdI-fa{width:23px;height:14px}
+ .faDesk .fdInbox{border-right:none;border-bottom:1px solid var(--fd-hair);padding:6px}
+ .faDesk .fdRows{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+ .faDesk .fdRow{padding:0;min-height:40px;border-radius:7px}
+ .faDesk .fdRow .fdLine{justify-content:center}
+ .faDesk .fdRow[aria-pressed=true] b{color:var(--fd-warm);font-weight:600}
+ .faDesk .fdRow time,.faDesk .fdRow .fdLine span,.faDesk .fdSub,.faDesk .fdExcerpt,.faDesk .fdInboxHead{display:none}
+ .faDesk .fdMain{--fd-pad:15px;min-height:440px}
+ .faDesk .fdMeta{gap:7px}
+ .faDesk .fdName{font-size:18px}
+ .faDesk .fdStatus{font-size:12px}
+ .faDesk .fdChat{gap:8px;margin-inline:0}
+ .faDesk .fdAvatar{width:27px;height:27px;font-size:13px;border-radius:9px}
+ .faDesk .fdBubble,.faDesk .fdExcerptFull{padding:8px 11px;font-size:14px}
+ .faDesk .fdOption{padding:9px;gap:8px;min-height:43px}
+ .faDesk .fdOption .fdLine strong,.faDesk .fdDestination strong{font-size:14px}
+ .faDesk .fdOption .fdLine time{font-size:11px}
+ .faDesk .fdLabel{margin-top:10px}
+ .faDesk .fdFoot{padding-block:12px}
+ .faDesk .fdFoot .fdBtn{padding-inline:11px;height:41px;font-size:13px;gap:4px}
+ .faDesk .fdFoot .fdBack{padding:0}
+ .faDesk .fdReport{padding:14px}
+ .faDesk .fdReportTitle{font-size:20px}
+}
+@container fd (max-width:330px){
+ .faDesk .fdLights,.faDesk .fdOption .fdLine time{display:none}
+ .faDesk .fdMain{--fd-pad:11px}
+ .faDesk .fdLine b{font-size:13px}
+ .faDesk .fdLine{gap:4px}
+ .faDesk .fdFoot .fdBtn{padding-inline:7px}
+}
