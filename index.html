@@ -1027,6 +1027,71 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
  .inkPhone{width:71%}
 }
 
+/* The author note opens above the existing signature. */
+#signature{scroll-margin-top:clamp(96px,30vh,325px)}
+#faq{transition:opacity .24s}
+#appendix:has(#authorName[aria-expanded=true]) #faq{opacity:.09;pointer-events:none}
+#authorName{position:relative;display:inline-block;transition:color .22s}
+#authorName:before,#authorName:after{content:"";position:absolute;left:0;right:0;height:1px;background:#c3a690;bottom:.075em}
+#authorName:after{background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .26s}
+#authorName:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--accent)}
+#authorName:is(:hover,:focus-visible,[aria-expanded=true]):after{transform:scaleX(1)}
+
+#authorNote{
+ --paper:#fffefa;--edge:#e0d9ce;--tip:calc(50% + 63px);
+ position:absolute;z-index:6;bottom:calc(100% + 26px);left:50%;translate:-50% 0;
+ width:min(504px,100vw - 32px);background:var(--paper);border:1px solid var(--edge);border-radius:16px;
+ box-shadow:0 16px 45px #5c3b201a,0 3px 8px #54311309;
+ transform-origin:var(--tip) bottom;transition:opacity .19s,transform .25s,visibility 0s
+}
+#authorNote .noteBody{padding:21px 23px 30px;max-height:calc(100dvh - var(--bar) - 108px);overflow:auto;border-radius:inherit}
+#authorNote[aria-hidden=true]{opacity:0;visibility:hidden;transform:translateY(6px) scale(.976);pointer-events:none;transition-delay:0s,0s,.25s}
+#authorNote:after{content:"";width:14px;height:14px;border:solid var(--edge);border-width:0 1px 1px 0;background:var(--paper);position:absolute;left:var(--tip);bottom:-8px;transform:translateX(-50%) rotate(45deg)}
+#authorNote .control{position:absolute;top:8px;z-index:1;width:44px;height:44px;display:grid;place-items:center;color:#887c6d;transition:color .2s}
+#authorNote .control:hover,#authorNote .control:focus-visible{color:var(--accent)}
+#authorNote .control svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#authorNote [data-close]{right:8px}
+#authorNote [data-replay]{left:8px}
+#authorNote .emblem{position:relative;display:grid;place-items:center;width:62px;height:62px;margin:0 auto}
+#authorNote .emblem img{display:block;width:60px;height:60px}
+#authorNote .orbit,#authorNote .comet{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#authorNote .orbit{border:1px solid #e6cbb9;transition:opacity .55s}
+#authorNote .comet{transform:rotate(46deg)}
+#authorNote .comet b{position:absolute;top:50%;left:50%;margin:-2.5px 0 0 -2.5px;width:5px;height:5px;background:#ce4c20;transform:rotate(var(--a)) translateY(-30.5px) rotate(calc(0deg - var(--a) - var(--spin,46deg))) scale(var(--s));opacity:var(--s);transition:opacity .38s}
+#authorNote .comet b:first-child{--a:0deg;--s:1}
+#authorNote .comet b:nth-child(2){--a:-14deg;--s:.7}
+#authorNote .comet b:nth-child(3){--a:-25deg;--s:.46}
+#authorNote .comet b:nth-child(4){--a:-34deg;--s:.25}
+#authorNote[data-phase=done] .orbit{opacity:.48}
+#authorNote[data-phase=done] .comet b:not(:first-child){opacity:0}
+#authorNote #authorTitle{font:500 14px/1.55 "Helvetica Neue","PingFang SC","Microsoft Yahei",sans-serif;letter-spacing:.035em;color:#7b6351;margin:12px 0 22px}
+#authorNote .authorAnswer{font:400 clamp(16px,3.12vw,18px)/1.8 var(--serif);line-break:strict;overflow-wrap:anywhere}
+#authorNote .authorAnswer p+p{margin-top:12px}
+#authorNote .authorAnswer .part{display:inline-block;max-width:100%;text-wrap:balance}
+#authorNote .authorAnswer .glyph{opacity:0;transition:opacity .17s;position:relative}
+#authorNote .authorAnswer .glyph.shown{opacity:1}
+#authorNote .authorAnswer .glyph.head:after{content:"";position:absolute;top:50%;margin-top:-2.5px;left:calc(100% + 1px);width:5px;height:5px;border-radius:50%;background:#c34820}
+#authorNote[data-phase=done] .glyph{opacity:1}
+#authorNote .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+
+@media(max-width:480px){
+ #authorNote{bottom:calc(100% + 20px)}
+ #authorNote .noteBody{padding:18px 17px 24px}
+ #authorNote .authorAnswer p+p{margin-top:13px}
+ #authorNote #authorTitle{margin:8px 0 16px}
+}
+@media(max-height:540px){
+ #authorNote{bottom:calc(100% + 16px)}
+ #authorNote .noteBody{padding:12px 15px 16px;max-height:calc(100dvh - var(--bar) - 79px)}
+ #authorNote .emblem{zoom:.74}
+ #authorNote #authorTitle{margin:4px 0 9px}
+ #authorNote .authorAnswer{font-size:16px;line-height:1.55}
+ #authorNote .authorAnswer p+p{margin-top:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ #faq,#authorName,#authorName:after,#authorNote,#authorNote *{transition:none}
+}
+
 /* A narrow viewport is a continuous illustrated article. Every graphic owns
    its space, even before the first animation frame or while resizing. */
 @media(max-width:800px){
@@ -2119,7 +2184,23 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 </article>
 <address id="signature" aria-label="作者联系方式">
   <div class="authorInk">
-    <p class="salutation">你好，我是晨雨<span>。</span></p>
+    <p class="salutation">你好，我是<button type="button" id="authorName" aria-expanded="false" aria-controls="authorNote">晨雨</button><span>。</span></p>
+    <div role="group" id="authorNote" aria-labelledby="authorTitle" aria-hidden="true" inert>
+    <button type="button" class="control" data-replay aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .45 5.3"/></svg></button>
+    <button type="button" class="control" data-close aria-label="关闭介绍" title="关闭介绍"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="noteBody">
+    <div class="emblem" aria-hidden="true">
+    <img alt="" title="OpenAI Blossom © OpenAI" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzE2IiBoZWlnaHQ9IjcxNiIgdmlld0JveD0iMCAwIDcxNiA3MTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01MDguNzQ5IDMxNy4zOTlDNTE2Ljc3NyAyODcuMzE0IDUwOC45OTEgMjUzLjg4NCA0ODUuMzg5IDIzMC4yODJDNDYxLjc4OCAyMDYuNjgxIDQyOC4zNiAxOTguODk1IDM5OC4yNzMgMjA2LjkyM0MzNzYuMjMxIDE4NC45MjggMzQzLjM5IDE3NC45NTYgMzExLjE0OCAxODMuNTk2QzI3OC45MDYgMTkyLjIzNCAyNTUuNDUgMjE3LjI5MiAyNDcuMzYgMjQ3LjM2MUMyMTcuMjkxIDI1NS40NTEgMTkyLjIzMyAyNzguOTEgMTgzLjU5NSAzMTEuMTQ5QzE3NC45NTcgMzQzLjM5MSAxODQuOTI3IDM3Ni4yMzIgMjA2LjkyNCAzOTguMjc0QzE5OC44OTYgNDI4LjM1OSAyMDYuNjgzIDQ2MS43ODkgMjMwLjI4NCA0ODUuMzkxQzI1My44ODUgNTA4Ljk5MiAyODcuMzEzIDUxNi43NzkgMzE3LjQwMSA1MDguNzVDMzM5LjQ0MiA1MzAuNzQ1IDM3Mi4yODYgNTQwLjcxNyA0MDQuNTI1IDUzMi4wNzlDNDM2Ljc2NyA1MjMuNDQxIDQ2MC4yMjMgNDk4LjM4NCA0NjguMzEzIDQ2OC4zMTVDNDk4LjM4MyA0NjAuMjI0IDUyMy40NCA0MzYuNzY2IDUzMi4wNzggNDA0LjUyNkM1NDAuNzE2IDM3Mi4yODUgNTMwLjc0NyAzMzkuNDQzIDUwOC43NDkgMzE3LjQwMlYzMTcuMzk5Wk00NzAuODk5IDI0NC43NzZDNDg2Ljg5MiAyNjAuNzcgNDkzLjQ4OCAyODIuNjAxIDQ5MC42ODcgMzAzLjQxMkw0MTUuNTc3IDI2MC4wNDZDNDEyLjQxMSAyNTguMjE4IDQwOC41MDkgMjU4LjIxOCA0MDUuMzQ1IDI2MC4wNDZMMzE3LjQwMSAzMTAuODJWMjc3LjUyNkMzMTcuNDAxIDI3NS4xOTEgMzE4LjY1MiAyNzMuMDA1IDMyMC42NzYgMjcxLjgzN0wzODcuNjQ0IDIzMy4xNzRDNDE0LjE3OCAyMTguMzUzIDQ0OC4zNDYgMjIyLjIyMyA0NzAuOTAxIDI0NC43NzZINDcwLjg5OVpNMzU3LjgzNyAzMTEuMTQ0TDM5OC4yNzUgMzM0LjQ5MVYzODEuMTg1TDM1Ny44MzcgNDA0LjUzMkwzMTcuMzk4IDM4MS4xODVWMzM0LjQ5MUwzNTcuODM3IDMxMS4xNDRaTTI2NC43NzYgMjY5LjY5M0MyNjUuMjA3IDIzOS4zMDUgMjg1LjY0NCAyMTEuNjQ5IDMxNi40NTMgMjAzLjM5M0MzMzguMyAxOTcuNTQgMzYwLjUwNSAyMDIuNzQ0IDM3Ny4xMjcgMjE1LjU3M0wzMDIuMDE0IDI1OC45MzdDMjk4Ljg0OCAyNjAuNzY0IDI5Ni44OTggMjY0LjE0NCAyOTYuODk4IDI2Ny43OThWMzY5LjM0NkwyNjguMDY1IDM1Mi42OTlDMjY2LjA0MyAzNTEuNTMxIDI2NC43NzYgMzQ5LjM1MyAyNjQuNzc2IDM0Ny4wMTdWMjY5LjY5MVYyNjkuNjkzWk0yMDMuMzkxIDMxNi40NTRDMjA5LjI0NCAyOTQuNjA4IDIyNC44NTQgMjc3Ljk3OCAyNDQuMjc2IDI2OS45OTlWMzU2LjczQzI0NC4yNzYgMzYwLjM4NCAyNDYuMjI2IDM2My43NjMgMjQ5LjM5MiAzNjUuNTkxTDMzNy4zMzcgNDE2LjM2NUwzMDguNTAzIDQzMy4wMTNDMzA2LjQ4MSA0MzQuMTgxIDMwMy45NjEgNDM0LjE4OCAzMDEuOTM5IDQzMy4wMkwyMzQuOTcxIDM5NC4zNTdDMjA4Ljg2OCAzNzguNzg5IDE5NS4xMzggMzQ3LjI2MSAyMDMuMzkxIDMxNi40NTRaTTI0NC43NzUgNDcwLjlDMjI4Ljc4MSA0NTQuOTA2IDIyMi4xODYgNDMzLjA3NSAyMjQuOTg2IDQxMi4yNjRMMzAwLjA5NiA0NTUuNjNDMzAzLjI2MyA0NTcuNDU3IDMwNy4xNjQgNDU3LjQ1NyAzMTAuMzI4IDQ1NS42M0wzOTguMjczIDQwNC44NTZWNDM4LjE0OUMzOTguMjczIDQ0MC40ODUgMzk3LjAyMiA0NDIuNjcxIDM5NC45OTcgNDQzLjgzOUwzMjguMDI5IDQ4Mi41MDJDMzAxLjQ5NSA0OTcuMzIyIDI2Ny4zMjcgNDkzLjQ1MiAyNDQuNzcyIDQ3MC45SDI0NC43NzVaTTQ1MC44OTcgNDQ1Ljk4MkM0NTAuNDY2IDQ3Ni4zNzEgNDMwLjAyOSA1MDQuMDI3IDM5OS4yMiA1MTIuMjgzQzM3Ny4zNzMgNTE4LjEzNiAzNTUuMTY4IDUxMi45MzIgMzM4LjU0NyA1MDAuMTAyTDQxMy42NTkgNDU2LjczOEM0MTYuODI2IDQ1NC45MTEgNDE4Ljc3NSA0NTEuNTMyIDQxOC43NzUgNDQ3Ljg3N1YzNDYuMzI5TDQ0Ny42MDkgMzYyLjk3N0M0NDkuNjMxIDM2NC4xNDUgNDUwLjg5NyAzNjYuMzIzIDQ1MC44OTcgMzY4LjY1OVY0NDUuOTg1VjQ0NS45ODJaTTUxMi4yODIgMzk5LjIyMUM1MDYuNDI5IDQyMS4wNjggNDkwLjgxOSA0MzcuNjk3IDQ3MS4zOTcgNDQ1LjY3NlYzNTguOTQ2QzQ3MS4zOTcgMzU1LjI5MiA0NjkuNDQ4IDM1MS45MTIgNDY2LjI4MSAzNTAuMDg1TDM3OC4zMzYgMjk5LjMxMUw0MDcuMTcgMjgyLjY2M0M0MDkuMTkyIDI4MS40OTUgNDExLjcxMiAyODEuNDg3IDQxMy43MzQgMjgyLjY1NUw0ODAuNzAyIDMyMS4zMThDNTA2LjgwNSAzMzYuODg3IDUyMC41MzYgMzY4LjQxNSA1MTIuMjgyIDM5OS4yMjFaIiBmaWxsPSJibGFjayIvPgo8L3N2Zz4K">
+    <div class="orbit"></div><div class="comet"><b></b><b></b><b></b><b></b></div></div>
+    <div id="authorTitle">ChatGPT 眼中的晨雨</div>
+    <div class="authorAnswer" aria-hidden="true">
+    <p><span class="part">一个想把一生</span><span class="part">献给自己所热爱的一切的人。</span></p>
+    <p><span class="part">他有一颗平凡的心，</span><span class="part">也有一点小小的野心。</span></p>
+    <p><span class="part">他希望，</span><span class="part">这个世界上有那么几件美好的事物，</span><br><span class="part">能因为他的存在，</span><span class="part">早一点诞生。</span></p>
+    </div>
+    </div>
+    <div class="sr" aria-live="polite"></div>
+    </div>
     <p class="greeting">在这个 AI 时代，很高兴遇到你。</p>
     <div class="autograph" role="img" aria-label="chenyu">
       <canvas width="1520" height="632" hidden aria-hidden="true"></canvas>
@@ -4414,6 +4495,96 @@ if(!senderOnly){
  window.addEventListener('hashchange',locate);
  sizeStory();
  document.fonts.ready.then(()=>{sizeStory();locate()});
+}
+
+// Stream the fixed author note locally, keeping the signature in place.
+if(!senderOnly){
+ const who=$('#authorName'), note=$('#authorNote');
+ const answer=note.querySelector('.authorAnswer'), comet=note.querySelector('.comet');
+ const reader=note.querySelector('.sr'), body=note.querySelector('.noteBody');
+ const description=Array.from(answer.children,p=>p.textContent).join(' ');
+ const letters=[], turnTime=820;
+ let at=turnTime;
+ for(const part of answer.querySelectorAll('.part')){
+  const phrase=part.textContent;
+  const pace=part===answer.lastElementChild.lastElementChild?89:53;
+  part.textContent='';
+  for(const char of phrase){
+    const node=document.createElement('span');
+    node.className='glyph';node.textContent=char;part.append(node);
+    letters.push({node,at});
+    at+=char==='。'?355:char==='，'?182:pace;
+  }
+ }
+ const duration=letters.at(-1).at+230;
+ let frame=0,count=0;
+ function angle(degrees){
+  const a=degrees+'deg';comet.style.transform='rotate('+a+')';comet.style.setProperty('--spin',a)
+ }
+ function align(){
+  const anchor=who.getBoundingClientRect(), owner=note.parentElement.getBoundingClientRect();
+  const left=Math.max(16,owner.left+(owner.width-note.offsetWidth)/2);
+  note.style.left=(left-owner.left+note.offsetWidth/2)+'px';
+  note.style.setProperty('--tip',(anchor.left+anchor.width/2-left-1)+'px');
+ }
+ function reveal(){
+  align();
+  body.scrollTop=0;
+  const top=note.parentElement.getBoundingClientRect().top+note.offsetTop;
+  const clearance=$('#bar').offsetHeight+(innerHeight<=540?12:26);
+  if(top<clearance)window.scrollBy({top:top-clearance,behavior:reduced.matches?'instant':'smooth'});
+ }
+ function finish(){
+  cancelAnimationFrame(frame);
+  note.dataset.phase='done'; angle(46);
+  for(const l of letters) l.node.className='glyph shown';
+ }
+ function start(){
+  cancelAnimationFrame(frame);reveal();
+  note.inert=false;note.setAttribute('aria-hidden','false');who.setAttribute('aria-expanded','true');
+  reader.textContent=description;
+  if(reduced.matches){finish();return}
+  note.dataset.phase='turn';count=0;
+  for(const l of letters) l.node.className='glyph';
+  angle(46);
+  const startTime=performance.now();
+  function tick(now){
+   const t=Math.max(0,now-startTime);
+   if(t>=duration){finish();return}
+   if(t<turnTime){
+    const f=t/turnTime;
+    angle(46+360*(f*f*(3-2*f)));
+   } else {
+    note.dataset.phase='stream';
+    const f=(t-turnTime)/(duration-turnTime);angle(46+360*(1-Math.pow(1-f,1.65)));
+    while(count<letters.length && t>=letters[count].at){
+     if(count)letters[count-1].node.classList.remove('head');
+     letters[count++].node.classList.add('shown','head');
+    }
+   }
+   frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function hide(restoreFocus){
+  cancelAnimationFrame(frame);note.dataset.phase='hidden';
+  if(restoreFocus)who.focus({preventScroll:true});
+  note.inert=true;reader.textContent='';
+  note.setAttribute('aria-hidden','true');who.setAttribute('aria-expanded','false');
+ }
+ who.onclick=()=>note.inert?start():hide(false);
+ note.querySelector('[data-close]').onclick=()=>hide(true);
+ note.querySelector('[data-replay]').onclick=start;
+ document.addEventListener('click',e=>{if(!note.inert&&!who.contains(e.target)&&!note.contains(e.target))hide(false)});
+ document.addEventListener('focusin',e=>{if(!note.inert&&e.target!==who&&!note.contains(e.target))hide(false)});
+ window.addEventListener('scroll',()=>{
+  if(note.inert)return;
+  const box=who.getBoundingClientRect();
+  if(box.top>=innerHeight||box.bottom<=0)hide(false);
+ },{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!note.inert)hide(true)});
+ reduced.addEventListener('change',()=>{if(reduced.matches&&!note.inert)finish()});
+ window.addEventListener('resize',()=>{if(!note.inert)align()});
 }
 
 // Adapted from the end credits' pressure curve and contact lettering.
