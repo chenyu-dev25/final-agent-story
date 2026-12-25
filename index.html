@@ -1296,6 +1296,7 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 
 </style>
 <link rel="stylesheet" href="./article.css">
+<link rel="stylesheet" href="./routing.css">
 <link rel="stylesheet" href="./desk.css">
 <link rel="stylesheet" href="./product.css">
 <style>
@@ -1376,6 +1377,10 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 </section>
 <article id="essay" aria-label="Final Agent">
 <section class="articleOnly chapter" id="preface" data-name="为什么做 Final Agent">
+<figure class="epigraph">
+ <blockquote cite="https://www.elon.edu/u/imagining/expert_predictions/chapter-12-less-is-more/"><span>我能想到的关于人机界面最贴切的比喻，</span><span>就是一位训练有素的英式管家。</span></blockquote>
+ <figcaption>—— <span lang="en">Nicholas Negroponte</span>，<cite>《数字化生存》</cite>，1995 年</figcaption>
+</figure>
 <div class="articleOnly prose"><p>2026 年 10 月，DeepSeek Harness 团队发表了<a href="https://mp.weixin.qq.com/s/zoS7GlReWPhfCjENGxXCdg" target="_blank" rel="noopener noreferrer">《Super-agent 设计探索》</a>这篇文章。同期，RSI（递归自我改进）这个概念也在不断升温。Anthropic 在<a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener noreferrer">《When AI builds itself》</a>里面有这么一段话，“在人工智能发展的大部分历史中，人类主导了其开发周期的每一个步骤。但在 Anthropic，我们正将越来越多的人工智能开发工作委托给人工智能系统本身，这正在加快我们的工作速度。”</p>
 <p>AI 行业经过这几年的迭代，我认为应该有这样一个产品，能够把我们现在的工作流完全整合起来，消除人们使用 Agent 的门槛，作为一个 Server 来为人们服务。</p>
 <p>这个想法，其实是有实际需求的。找个早上，看看你工位周围的人，或者想想你自己每天是怎么过的。产品和研发给你丢了几十个需求。你一边挨个看这些需求，琢磨着怎么把它们丢给你的 Agent，一边还得想，哪个 Agent 还有额度，tibo 什么时候重置。等你把需求都分配好，Agent 开始排查，你去茶水间端起咖啡或者看看 Hacker News 上的新闻，一边等结果。就这样，一天就过去了。</p>
@@ -1557,7 +1562,7 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 </div>
 <div id="narrative">
 <section class="chapter" id="arrival" data-name="任务来了 · 给项目汇报补数据">
-<div class="articleOnly prose"><h2>需求堆成山，都得先经过我？</h2>
+<div class="articleOnly prose"><h2>需求堆成山，<span class="titlePhrase">都得先经过我？</span></h2>
 <p>首先，让我们来分析下当前的整套工作流。</p>
 <p>比如说，产品在飞书上给你提了一个需求，“昨天那份汇报，帮我把今天的新增用户数也加进去。”</p>
 <p>你收到这条消息，先判断这件事需不需要做，再去翻看之前的聊天记录，确认他说的是哪份汇报。之后去找昨天用的是哪个 Agent，在哪个会话里写的这份汇报。找到之后，选好模型，把产品发给你的消息复制进去，等它改完，你再去看下结果。</p>
@@ -1610,7 +1615,7 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <a href="#inbox" class="more">看 FA 怎么收到这条消息 <svg class="ico down" aria-hidden="true"><use href="#down"/></svg></a>
 </div></section>
 <section class="chapter" id="inbox" data-name="收到消息 · 飞书、钉钉和 GitHub">
-<div class="articleOnly prose"><h2>各处的消息，怎么收进来？</h2>
+<div class="articleOnly prose"><h2>各处的消息，<span class="titlePhrase">怎么收进来？</span></h2>
 <p>让我们回溯时间，再来一次。首先要解决的是消息怎么进来。这里借用了 Super-agent 里面的一个概念，Trigger，意思是触发。平常我们使用 Agent，打开一个对话框，输入一段话，按下回车，Agent 就开始工作了。同样，飞书上有人给我发了一条消息，GitHub 上有人提了一个 Issue，或者到了每天下午六点，该汇总当天的工作了，这些都可以触发 FA 去处理相应的任务。</p>
 <p>拿刚才的例子来说，飞书是一个消息源，产品发给我的那条消息就是一次 Trigger，GitHub 上新提的 Issue 也是一次 Trigger，甚至隔壁组的产品约我喝咖啡也是一次 Trigger（让 Codex，哦不，让 DSH 去给我在日历上加个日程）。</p>
 </div>
@@ -1657,14 +1662,14 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <a class="morningHint" href="#related">看看张伟这条消息的上下文 <svg class="ico down" aria-hidden="true"><use href="#down"/></svg></a>
 <div class="actions"><button class="more" data-note="fold" aria-haspopup="dialog">大模型怎么判断 <svg class="ico open" aria-hidden="true"><use href="#open"/></svg></button><button class="more" data-note="implicit" aria-haspopup="dialog">换个职责试试 <svg class="ico open" aria-hidden="true"><use href="#open"/></svg></button></div>
 </div></section>
-<section class="chapter" id="related" data-name="BGE 找上下文 · 报表导出卡在哪一步？">
-<div class="articleOnly prose"><h2>报表导不出来，卡在哪一步？</h2>
+<section class="chapter" id="related" data-name="如何从聊天记录中找出有用的上下文？">
+<div class="articleOnly prose"><h2><span class="titlePhrase">如何从聊天记录中</span><span class="titlePhrase">找出有用的上下文？</span></h2>
 <p>同时，我们需要考虑一条消息的上下文。比如，群里面有个人说“下载报表时，页面变成一片空白”，之后大家又聊了几句别的。过了一会儿，另一个同事在群里 @ 你，“线上有用户反馈报表导出失败了，帮忙看下，挺急的。”他在联系你的时候，并没有引用前面那条消息、图片、文件。如果只把 @ 你的这句话交给 Agent，Agent 甚至不知道用户操作到哪一步出了问题。</p>
 <p>因此，我们在这里使用了本地的 <a href="https://github.com/FlagOpen/FlagEmbedding" target="_blank" rel="noopener noreferrer">BGE 向量模型</a>，把这条消息和同一个群里前后的几条消息分别转成向量，计算它们之间的相似度，再结合发言人、消息的引用关系等，筛选出和这次需求有关的聊天记录，一起交给 Agent。</p>
 </div>
 <div class="copy">
 <div class="kicker">技术拆解 &nbsp; / &nbsp; BGE 找上下文 · 实测回放</div>
-<h2>报表导不出来，<br>卡在哪一步<span>？</span></h2>
+<h2>如何从聊天记录中<br>找出有用的上下文<span>？</span></h2>
 <p>再看筛选示例里 09:03 的群消息。张伟只说“导出失败”。一分钟前，小林已经在群里描述了具体的现象。两人没有互相引用。</p>
 <p class="tech">再用本地 BGE 向量模型找回相关原话。它把这条消息和同群前后的发言转成向量，比较语义相似度。FA 结合发言人和引用关系，选出描述同一件事的消息。</p>
 <a class="more" href="#hub"><span id="dispatchPrompt">汇报要发到哪段对话？</span> <svg class="ico down" aria-hidden="true"><use href="#down"/></svg></a>
@@ -1673,12 +1678,211 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <p>其中有一组，群里有人反馈小程序的扫一扫没有反应，之后又补充了一句“我用的是苹果手机”。这句话没有被选进来。其实在排查问题的时候，这个信息很有用，但是单从语义上来看，“我用的是苹果手机”和“小程序扫一扫没有反应”的相关性确实不高。</p>
 </div>
 </section>
-<section class="chapter" id="hub" data-name="转发任务 · 找到对应的 Agent 会话">
-<div class="articleOnly prose"><h2>这条需求，发到哪段对话？</h2>
-<p>如果 FA 判断这件事需要你处理，等你确认之后，就可以开始分配任务了。</p>
-<p>首先，找到和这个任务匹配的 Agent 会话。我们给 FA 的主 Router 提供了一个工具 <code>orchestrator_read</code>。通过这个工具，主 Router 可以在本机已接入的各个 Agent Runtime 里查找相关会话，再根据会话 ID 读取其中的一部分对话。</p>
-<p>为什么要拿到对话内容？还是拿上面的项目汇报举例。假如昨天我用 Pi 写了两份汇报，一份项目汇报，一份部门汇报，只搜“汇报”，昨天那两份都能找到。</p>
-<p>但如果其中一段对话里，Pi 给我的回复是“汇报第 6 页已经给明天的新增用户数留好了位置”，那么今天再收到这条需求，主 Router 就可以根据要补充的内容，判断产品说的是哪份汇报。如果两份汇报都提到了这个指标，FA 可以把两段会话找出来，让我来选。</p>
+<section class="chapter" id="hub" data-name="处理消息与分发任务">
+<div class="articleOnly prose">
+<h2>收到消息以后，<span class="titlePhrase">怎么把任务交给 Agent？</span></h2>
+<p>到这里，信息采集这部分就讲完了。还是拿昨天那份汇报举例，产品在飞书上发的那句话，连同前后几条相关的消息，FA 都拿到了。</p>
+<p>接下来，我们看下 FA 怎么处理这些消息，再把任务分发给 Agent。</p>
+<p>把整个处理过程拆开来看，可以分为三个部分，分别是判断是否是任务、查找相关会话和模型路由。在收件箱的并行实验里，这三件事可以同时做。如果需要我处理，主 Router 再结合前文和查到的会话，建议我接着上次聊、另开一段对话，或者先问我一句。</p>
+</div>
+<figure class="articleOnly" id="route-flow" aria-label="从信息采集到任务分发，消息处理阶段有三项并行工作">
+<div class="chart" aria-live="polite" aria-atomic="true">
+<section class="phase collect">
+<header class="stage"><b>信息采集</b><span>收到消息和上下文</span></header>
+<div class="incoming">
+<div class="source"><svg aria-hidden="true"><use href="#fs"/></svg><span id="origin">飞书私聊 · 产品发来消息</span></div>
+<p id="route-message">“昨天那份汇报，帮我把今天的新增用户数也加进去。”</p>
+</div>
+</section>
+<section class="phase process">
+<header class="stage"><b>并行处理</b><span>三件事同时做</span></header>
+<div class="branches">
+<svg class="traces" viewBox="0 0 720 54" preserveAspectRatio="none" aria-hidden="true">
+<path d="M360 0 V47 M120 47 V38 Q120 23 135 23 H585 Q600 23 600 38 V47 M115 42L120 48L125 42 M355 42L360 48L365 42 M595 42L600 48L605 42"/>
+<circle cx="360" cy="23" r="3"/>
+</svg>
+<svg class="pwire" viewBox="0 0 320 216" preserveAspectRatio="none" aria-hidden="true">
+<path d="M160 0 H26 Q13 0 13 13 V170 Q13 180 23 180 H27 M13 36 H27 M13 108 H27 M23 32L27 36L23 40 M23 104L27 108L23 112 M23 176L27 180L23 184 M293 36H297Q307 36 307 46 V203Q307 216 294 216H160 M293 108H307 M293 180H307"/>
+<circle cx="160" cy="0" r="2.8"/><circle cx="160" cy="216" r="2.8"/><circle cx="293" cy="36" r="2.3"/><circle cx="293" cy="108" r="2.3"/><circle cx="293" cy="180" r="2.3"/>
+</svg>
+<div class="lanes">
+<a class="lane" href="#route-task"><svg class="art" viewBox="0 0 170 150" data-icon="0" aria-hidden="true"></svg>
+<strong>判断是否是任务</strong><em id="work">是，需要我补数据</em></a>
+<a class="lane" href="#memex"><svg class="art" viewBox="0 0 170 150" data-icon="1" aria-hidden="true"></svg>
+<strong>查找相关会话</strong><em id="examples">找到项目汇报和部门汇报</em></a>
+<a class="lane" href="#trial"><svg class="art" viewBox="0 0 170 150" data-icon="2" aria-hidden="true"></svg>
+<strong>模型路由</strong><em>DeepSeek-V4-Pro</em></a>
+</div>
+<svg class="traces bottom" viewBox="0 0 720 47" preserveAspectRatio="none" aria-hidden="true">
+<path d="M120 1V8Q120 22 134 22H586Q600 22 600 8V1 M360 1V43 M355 37L360 43L365 37"/>
+<circle cx="360" cy="22" r="3"/>
+</svg>
+</div>
+</section>
+<section class="phase deliver">
+<header class="stage"><b>任务分发</b><span>选好会话，等我确认</span></header>
+<div class="out">
+<div class="decide"><svg aria-label="FA"><use href="#fa"/></svg><span id="route-choice">建议接着「项目汇报」聊</span></div>
+<div class="why" id="reason">只有这份汇报的第 6 页给新增用户数留了位置。</div>
+<div class="confirm"><svg viewBox="0 0 20 42" aria-hidden="true"><path d="M10 2V39M5 33L10 39L15 33" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>我确认后</span></div>
+<div class="destination"><svg aria-hidden="true"><use id="agentIcon" href="#pi"/></svg><span id="dest">发给 Pi 的「项目汇报」会话</span></div>
+</div>
+</section>
+</div>
+<figcaption><span id="source">汇报为示例，模型路由结果来自本机试算。演示不会发送消息。</span>
+<div class="cases" role="group" aria-label="切换示例">
+<button type="button" aria-pressed="true" data-case="report" aria-controls="route-flow">补昨天的汇报</button>
+<button type="button" aria-pressed="false" data-case="city" aria-controls="route-flow">推荐位新需求</button>
+</div></figcaption>
+<details hidden>
+<summary>看这次实验的 967 毫秒是怎么花的</summary>
+<div class="timing">
+<div class="track">判断任务<i style="--at:.08%;--len:99.8%"></i><b>966 ms</b></div>
+<div class="track">查找会话<i style="--at:.09%;--len:78.2%"></i><b>756 ms</b></div>
+<div class="track">模型路由<i style="--at:.30%;--len:7.96%"></i><b>77 ms</b></div>
+<p>同一条时间轴，从收到模拟飞书消息算起。三项在前 3 毫秒内都已启动。第 967 毫秒，FA 给出建议。索引和模型已加载，未计网络收件、写盘和 Agent 执行。</p>
+</div>
+</details>
+
+</figure>
+<div class="articleOnly prose" id="route-task"><h3 class="routeTitle"><span>01</span>判断是否是任务</h3>
+<p>一条消息来了，FA 如何判断它是不是一个任务？这里我参考了 DeepSeek Harness 团队给 <a target="_blank" rel="noreferrer noopener" href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/prompts/admission.md#L1-L15">Super-agent 写的这段 Prompt</a>，结合 FA 的使用场景，自己写了一版。</p>
+<p>前面讲收件箱的时候提到过，消息收进来之后会先做一次过滤。在实验版里，已经筛进待办的消息，到了分发这一步就直接当作任务处理。</p>
+<p>剩下的就是用户直接在 FA 输入框里说的话了。</p>
+<p>这里我们沿用了收件箱的 Prompt，省去了判断这件事是否属于我的工作职责的部分。大模型结合前面的对话，看用户最后说的这句话里有没有明确的工作诉求。我们对模型的输出做了约束，只允许返回以下三个结果。</p>
+<table>
+<thead>
+<tr>
+<th>输出结果</th>
+<th>含义</th>
+<th>举个例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TASK</code></td>
+<td>有明确的任务</td>
+<td>帮我把今天的新增用户数补到昨天的汇报里</td>
+</tr>
+<tr>
+<td><code>IGNORE</code></td>
+<td>无需处理</td>
+<td>好的，谢谢</td>
+</tr>
+<tr>
+<td><code>UNCLEAR</code></td>
+<td>看过上文仍然说不清要做什么</td>
+<td>这个也帮我弄一下</td>
+</tr>
+</tbody>
+</table>
+<p>最后一句得看它出现在什么时候。假如我刚打开一个新对话，第一句就说“这个也帮我弄一下”，FA 自然得问我一句，“你指的是哪个？”</p>
+<p>但如果我刚跟主 Router 商量了半天，决定在项目汇报第 6 页加一张趋势图，接着说了句“那就按你说的改吧”，它有前面几轮的对话记录，知道我要改什么，这就是一个明确的任务了。</p>
+</div>
+<div class="articleOnly" id="session-story">
+<div id="sessions"><div class="articleOnly prose"><a href="#session-lab" class="jump">试试查找会话 ↘</a><h3 id="memex" class="routeTitle"><span>02</span>查找相关会话</h3>
+<p>分发任务时，主 Router 需要判断是沿用已有的 Agent 会话，还是新开一个。要做这个判断，它得先找到和这条需求相关的会话，看看之前聊了什么，事情做到了哪一步。</p>
+<p>为此，我们给 FA 接入了一个开源的会话检索工具 <a target="_blank" rel="noreferrer noopener" href="https://github.com/nicosuave/memex/blob/v0.42.0/docs/search.md">Memex</a>。第一次用这个功能时，我在 FA 的设置里点一下「构建索引」，Memex 就会在本机为 Codex、Claude Code、Pi 和 DSH 等 Agent 的历史会话建立索引。无论是我提的问题，还是 Agent 的回复，都能搜到。</p>
+<p>比如，产品让我给昨天的汇报补上今天的新增用户数。FA 会同时向 Memex 发起两次查询，一次用产品发来的原话，另一次只用从中提取出的关键词“新增用户数”。FA 把两次查询的结果合并去重，最多保留五段会话，再把每段会话中匹配到的原文和最近一轮问答交给主 Router。</p>
+</div><span id="route-lookup" aria-hidden="true"></span>
+<figure id="search-path" aria-label="从两份汇报中找回项目汇报，检索过程示意" data-step="0">
+  <div class="sp-demo">
+    <div class="sp-steps">
+      <div class="sp-rail" aria-hidden="true"><i></i></div>
+      <section class="sp-phase">
+        <button type="button" class="sp-step" aria-label="重看构建索引"><i></i><svg aria-hidden="true"></svg><b>构建索引</b></button>
+        <div class="sp-index">
+          <div class="sp-sources">
+            <div data-origin="A"><div><em>A</em>部门汇报</div><span>统计本周<mark>活跃</mark><mark>用户</mark>数</span></div>
+            <div data-origin="B"><div><em>B</em>项目汇报</div><span>第 6 页预留<mark>新增</mark><mark>用户</mark>数</span></div>
+          </div>
+          <svg class="sp-wires" aria-hidden="true" preserveAspectRatio="none"></svg>
+          <div class="sp-keys" aria-label="索引节选">
+            <div><b>活跃</b><i class="sp-rule"></i><em data-doc="A">A</em></div>
+            <div><b>用户</b><i class="sp-rule"></i><em data-doc="A">A</em><em data-doc="B">B</em></div>
+            <div><b>新增</b><i class="sp-rule"></i><em data-doc="B">B</em></div>
+          </div>
+        </div>
+      </section>
+      <section class="sp-phase">
+        <button type="button" class="sp-step" aria-label="重看并行查询"><i></i><svg aria-hidden="true"></svg><b>并行查询</b></button>
+        <div class="sp-query" aria-label="Memex 同时搜索原句和关键词">
+          <div class="sp-lane"><b>原句</b><span>昨天那份汇报，帮我把今天的<mark>新增用户数</mark>也加进去。</span><i></i><div><em>A</em><em data-doc="B">B</em></div></div>
+          <div class="sp-lane"><b>关键词</b><span><mark>新增用户数</mark></span><i></i><div><em data-doc="B">B</em></div></div>
+        </div>
+      </section>
+      <section class="sp-phase">
+        <button type="button" class="sp-step" aria-label="重看合并去重"><i></i><svg aria-hidden="true"></svg><b>合并去重</b></button>
+        <div class="sp-merge" aria-label="两路都查到了项目汇报，去重后只保留部门汇报和项目汇报各一段">
+          <div><span>两路结果</span><div><em>A</em><em data-doc="B">B</em><em data-doc="B">B</em></div></div>
+          <i></i>
+          <div class="sp-options"><div><em>A</em>部门汇报</div><div><em data-doc="B">B</em>项目汇报</div></div>
+        </div>
+      </section>
+      <section class="sp-phase">
+        <button type="button" class="sp-step" aria-label="重看主 Router 的判断"><i></i><svg aria-hidden="true"></svg><b>主 Router</b></button>
+        <div class="sp-outcome">
+          <div><em data-doc="B">B</em><strong>建议接着「项目汇报」聊</strong></div>
+          <span>Pi 说过，第 6 页给新增用户数留了位置。</span>
+        </div>
+      </section>
+    </div>
+    <figcaption>
+      <span class="sp-note">示例 · 点步骤可回看</span>
+      <div class="sp-controls" hidden>
+        <button type="button" data-play aria-label="暂停动画">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="sp-pause" d="M5 4h3.3v12H5zm6.7 0H15v12h-3.3z"/><path class="sp-play" d="M5 3l12 7-12 7z"/></svg><span>暂停</span>
+        </button>
+        <button type="button" data-reset aria-label="重新播放动画"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M3 4v5h5M3 9a7.1 7.1 0 1 1 1.6 6"/></svg>重播</button>
+      </div>
+    </figcaption>
+  </div>
+</figure>
+<div class="articleOnly prose">
+<p id="results"><span id="memex-results" aria-hidden="true"></span>我从自己和 Agent 的聊天记录里挑了 29 条主题明确的追问，每次只搜提问之前的记录。只用原话查，有 26 次能在前五个结果里找到聊过同一话题的会话。加上关键词一起查，命中了 28 次，<strong>前五名的同主题命中率是 <span class="sp-keep">96.6%</span></strong>。在我这台电脑上，索引建好、检索进程启动后，从提取关键词到合并查询结果，中位耗时是 <strong>34.8 毫秒</strong>。</p>
+<p>搜到了两份汇报，那到底该改哪份？昨天我跟 Pi 说的是“这个数先空着，明天补”。Pi 回了句“项目汇报第 6 页已经给明天的新增用户数留好了位置”。主 Router 把这句回复和今天的需求对上，就知道该接着「项目汇报」聊了。要是两份汇报都留了位置呢？那就得问我一句了。</p>
+<p>你也可以在下面的演示里试一下。先搜“汇报”，部门汇报和项目汇报都能找到。再点一下「补汇报」，看看主 Router 会挑哪一份。</p>
+</div></div>
+<figure id="session-lab" aria-labelledby="lab-title">
+ <figcaption>
+  <div><svg class="glyph" width="32" height="32" viewBox="0 0 42 42" fill="currentColor" aria-hidden="true"><path d="M9 3h15v4H9zM5 7h4v4H5zM1 11h4v14H1zM5 25h4v4H5zM9 29h15v4H9zM24 7h4v4h-4zM28 11h4v14h-4zM24 25h4v4h-4zM28 29h5v5h-5zM33 34h6v6h-6zM9 14h15v3H9zM9 20h11v3H9z"/></svg><strong id="lab-title">试试查找会话</strong></div>
+  <span>8 段虚构对话 · 仅在浏览器内检索</span>
+ </figcaption>
+ <div id="presets" role="group" aria-label="选一句话试试">
+ <button type="button" data-sample="3">补汇报</button><button type="button" data-sample="1">继续排查</button><button type="button" data-sample="2">新增功能</button><button type="button" data-sample="0">昨天的 Codex</button>
+ </div>
+ <form id="ask" autocomplete="off" role="search">
+ <textarea id="session-request" aria-label="输入一句需求" rows="1" maxlength="240" spellcheck="false" placeholder="输入需求，比如“推荐位还是白屏”"></textarea>
+ <button type="submit">查找 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+ </form>
+ <div id="contextLine">
+  <span>前一句</span>
+  <div id="contexts" role="group" aria-label="切换与主 Router 的上一轮对话">
+    <button data-ctx="0">没有上文</button><button data-ctx="1">聊过推荐位</button><button data-ctx="2">聊过报表</button>
+  </div>
+ </div>
+ <div class="board">
+  <section aria-labelledby="retr-title" class="left">
+   <header><span id="retr-title">候选会话</span><small id="count"></small></header>
+   <div id="candidates"></div>
+  </section>
+  <section class="right" aria-labelledby="judge-title">
+   <header><span id="judge-title"><svg viewBox="0 0 362 218" aria-hidden="true"><use href="#fa"/></svg>主 Router 的建议</span></header>
+   <div id="previous"></div>
+   <div id="decision" aria-live="polite" aria-atomic="true"></div>
+  </section>
+ </div>
+ <div class="lab-foot">
+  <span>这里用 8 段示例对话模拟查找和判断，不会读取你的聊天记录。</span>
+  <button type="button" id="resetSample">重置示例</button>
+ </div>
+ <details id="all-sessions"><summary>查看全部 8 段示例会话</summary><div id="all-list"></div></details>
+ <noscript>需要启用 JavaScript 才能试查。上方的实测数据可以直接阅读。</noscript>
+</figure>
+<div class="articleOnly prose" id="rest">
+<p>再试试「昨天的 Codex」。同样一句“沿用昨天那个 Codex 会话”，上一句聊的是推荐位还是报表，搜出来的两个窗口没变，主 Router 建议接着聊的那一个却变了。</p>
+<p><strong>Memex 负责检索，主 Router 负责理解和决策。</strong> 比如“推荐位还是白屏”和“给推荐位加个按城市投放的功能”，都能搜到上次排查白屏的会话。前一句是在接着排查，后一句已经是个新需求了。</p>
+<p>像“沿用昨天那个 Codex 会话”这样的说法，我打算在主 Router 的 Prompt 里附上最近几段会话的简介，让它结合我们刚才聊的内容来判断。还分不清，就问我一句。</p></div>
 </div>
 <figure id="fa-route" class="articleOnly appPreview faGallery" aria-label="Final Agent 转发任务">
 <div class="faScreens" role="group" aria-label="切换转发任务界面"><button type="button" data-screen="router" aria-controls="fa-screen-router" aria-pressed="true">查找会话</button><button type="button" data-screen="handoff" aria-controls="fa-screen-handoff" aria-pressed="false">切换 Agent</button><button type="button" class="faTry" data-screen="demo" aria-controls="fa-demo-route" aria-pressed="false" data-caption="对比两段对话，试试续聊或新建会话。"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1 11 7 1 13Z"/></svg>动手试试</button></div>
@@ -1688,8 +1892,7 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <img data-src="./product/handoff.png" width="2640" height="1830" decoding="async" alt="Final Agent 桌面端，切换 Agent。任务做到一半，也可以换个 Agent 接手。">
 </button><div id="fa-demo-route" class="faDesk" data-mode="route" hidden></div>
 <figcaption><span class="faLabel">FA 桌面端 · 示例数据</span><button class="faExpand" type="button" aria-haspopup="dialog" aria-label="放大查看产品截图"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>看大图</button><span class="faCaption" aria-live="polite">昨天写了两份汇报，只有「项目汇报初稿」提到第 6 页要补的数字。</span><button id="inspectRoute" aria-haspopup="dialog">查看会话查询工具 <svg class="ico open" aria-hidden="true"><use href="#open"/></svg></button></figcaption>
-</figure><div class="articleOnly prose"><p>如果这次的需求是之前那个任务的延续，主 Router 就把新的要求发回原来关联的 Agent 会话。反过来，假如产品说，“参照昨天那份项目汇报，另外给客户写一份，只讲交付进度和风险”，这次同样要用到昨天的汇报，但得新开一个会话去做。</p>
-</div>
+</figure>
 <div class="copy">
 <div class="kicker">04 &nbsp; / &nbsp; 转发任务</div>
 <h2>这条需求，<br>发到哪段对话<span>？</span></h2>
@@ -1698,10 +1901,10 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <p class="tech" id="dispatchNote">陈晨要补的正是这一页。你确认后，FA 把要求发回原会话。如果要给客户另写一份汇报，FA 就新开会话。</p>
 <a class="more" href="#trial">接下来，怎么选模型？ <svg class="ico down" aria-hidden="true"><use href="#down"/></svg></a>
 </div></section>
-<section class="chapter" id="trial" data-name="模型路由与现场判档">
-<div class="articleOnly prose"><h2>这件事，要用多强的模型？</h2>
+<section class="chapter" id="trial" data-name="模型路由">
+<div class="articleOnly prose"><h3 class="routeTitle"><span>03</span>模型路由</h3>
 <p>其次，在使用 Agent 的过程中，我们同样希望兼顾成本和效果，因此需要根据任务的难度来确定这次用什么模型。这里我们使用了基元律动在 <a href="https://www.opensquilla.ai/zh/news/0.5.8-release/" target="_blank" rel="noopener noreferrer">OpenSquilla</a> 中开源的 SquillaRouter。</p>
-<p>自动选模型时，如果有历史对话，我们先用一个小型的 BERT 模型，结合前几轮对话，判断这次是要继续之前的任务、让它重新做一遍，还是要做一个新任务。比如我说“再加一张趋势图”和“你拿的是昨天的数据，用今天的重新做一下”，这两句话都会发到原来的会话里面，但第二种情况下，我们还可以考虑换一个能力更强的模型来做。</p>
+<p>前面解决了把消息发到哪个窗口的问题。到了选模型这一步，SquillaRouter 还会用一个小型的 BERT 模型，结合前几轮对话，区分续做、重做和新任务。比如我说“再加一张趋势图”和“你拿的是昨天的数据，用今天的重新做一下”，这两句话都会发到原来的会话里面，但第二种情况下，我们还可以考虑换一个能力更强的模型来做。</p>
 <p>而对于一个新任务，我们使用 BGE 将需求转成向量，再加上字数、用词等特征，交给 <a href="https://lightgbm.readthedocs.io/en/stable/Parameters.html" target="_blank" rel="noopener noreferrer">LightGBM</a> 来判断任务难度。LightGBM 用的是多棵决策树，每棵树根据输入的特征逐层判断，最后得到一个分值。把这些树的分值按档位汇总，计算出四个档位各自的概率，再根据用户的配置选择对应的模型。</p>
 </div>
 <figure id="fa-model" class="articleOnly appPreview faGallery" aria-label="Final Agent 模型设置">
@@ -1784,7 +1987,7 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <div class="actions"><button class="more" data-note="data">数据怎么关联 <svg class="ico open" aria-hidden="true"><use href="#open"/></svg></button><a class="more" href="#data">六张核心表 <svg class="ico down" aria-hidden="true"><use href="#down"/></svg></a></div>
 </div></section>
 <section class="chapter" id="queue" data-name="异步执行和工作区调度">
-<div class="articleOnly prose"><h2>十个需求，怎么排队？</h2>
+<div class="articleOnly prose"><h2>十个需求，<span class="titlePhrase">怎么排队？</span></h2>
 <p>而当主 Router 确定要启动一个 Agent 的时候，FA 会先将这个动作写入 <code>effects</code> 表，由后台的 WorkerQueue 去调度执行。此时主 Router 就可以继续接收我的下一条消息，无需等上一个 Agent 执行完。</p>
 <p>这里我之前也在想，假如同一个 Agent 的两个会话同时修改一个文件，会发生什么？会加锁吗？</p>
 <p>假如两个会话都读取了昨天的那份 PPT，一个修改封面，一个修改第 6 页，之后各自保存整份文件，后保存的就有可能把之前的修改覆盖掉。</p>
@@ -1847,7 +2050,7 @@ h1,h2{font:600 clamp(32px,3.62vw,67px)/1.32 var(--serif);letter-spacing:-.035em}
 <details id="orchestrator">
 <summary><span class="qno">02</span><span>主 Router 能看到什么，怎么找回会话？</span><small>CC Connect</small><i aria-hidden="true"></i></summary>
 <div class="answer"><p>FA 的主 Router 是负责调度的 Agent。它把系统提示、近期对话和本轮请求交给大语言模型，同时提供工具清单。模型提出下一步，Python 后端校验并执行，再把结果交回模型。</p>
-<p>主 Router 用 <code>orchestrator_read</code> 查询任务和对话。大语言模型对照新要求和原话，判断是不是同一件事。有几段对话都符合时，先请你选。确认后，再用 <code>orchestrator_route</code> 补充原任务或创建新任务。</p>
+<p>主 Router 用 <code>orchestrator_read</code> 查询任务和对话。在本机的 Memex 检索实验里，FA 先用 Memex 找出最多五段会话，再由本机模型建议续聊、新开或请你确认。试查不会派发任务。实际派发时，确认后才用 <code>orchestrator_route</code> 补充原任务或创建新任务。<a href="#memex-results" class="articleOnly">查看 29 条追问的实测结果</a></p>
 <p>参考 <button class="concept" data-note="connect" aria-haspopup="dialog">CC Connect</button> 的做法，FA 会把任务和对应的 Agent 会话关联起来。你明确要求继续外部对话并提供原链接或完整 ID 后，FA 会先核对工作目录。以后打开任务就能接着做。</p>
 <div class="faqTools"><button data-router-input aria-haspopup="dialog">主 Router 收到了什么 <svg class="ico next" aria-hidden="true"><use href="#next"/></svg></button><button data-read-guide aria-haspopup="dialog">orchestrator_read 能查什么 <svg class="ico next" aria-hidden="true"><use href="#next"/></svg></button></div></div>
 </details>
@@ -3335,7 +3538,7 @@ const notes={
  related:['BGE 怎么找到小林那句话？',
  '在允许读取群聊历史的范围内，FA 先找这条 @ 前 5 分钟、后 2 分钟内已经收到的消息。有人引用了更早的发言，就按消息 ID 找回原句。',
  '本地 BGE 把每句话转成向量，用余弦相似度比较它和这条 @ 的意思有多接近。FA 也会对照故障描述、补充说明、闲聊等例句，结合发言人、引用关系和工单号，选出相关原文。<br><br>如果只说“这个帮忙看看”，又没引用原话，中间还夹着别的话题，FA 仍可能漏掉问题描述。<br><br><small>页面回放同一段模拟群聊的两次本机实测。切换时可对照两次选出的原文。</small>'],
- lookup:['怎样查找和续接本机会话？','主助手通过会话管理工具搜索本机的 Pi、Claude Code、Codex 和 JoyCode 记录。它把“项目汇报”作为关键词，按标题、内容和时间筛选候选，按需查看原文。','调用 orchestrator_read 时，resource 设为 sessions，query 传入“项目汇报”。要继续外部会话，需在当次请求里明确说继续，并带上原链接或完整 ID。Pi、Claude Code 和 Codex 支持这条路径。'],
+ lookup:['怎样查找和续接本机会话？','这次实验里，Memex 在本机检索 Codex、Claude Code、Pi 和 DSH 的历史会话。主 Router 结合当前需求、命中的原文和最近一轮问答，判断该接着哪段聊、另开会话，还是先问我一句。','调用 orchestrator_read 时，resource 设为 sessions，query 传入“项目汇报”。要继续外部会话，需在当次请求里明确说继续，并带上原链接或完整 ID。Pi、Claude Code 和 Codex 支持这条路径。'],
  roles:['主路由和模型路由','主路由决定下一步做什么。主助手把对话和工具说明发给大语言模型。模型提出调用，Python 校验参数、运行工具，再把结果返回给模型。主助手可以直接回答，也可以派发任务。','模型路由决定任务用哪一档模型。新任务选定执行器后，自动模式按难度推荐档位，再读取该档绑定的模型。'],
  inbox:['哪条消息会进收件箱？','示例中，你关注了陈晨的飞书私聊和钉钉项目群。群里只收直接 @你的消息。','补查历史时，按平台、账号、会话 ID 和消息 ID 去重。你确认待办后，FA 才交给 Agent。'],
  queue:['两个会话同时改一份汇报呢？','假设两个 Pi 会话都读了旧版。一个改第 6 页，另一个改封面。如果都按旧版保存整份文件，后一次保存就可能冲掉先前的修改。','桌面版的 WorkerQueue 在启动前检查工作目录。同一目录或父子目录要排队，其他目录有空位就能先跑。它管的是本进程发起的任务，没有锁住文件本身。外部程序或其他目录里的任务仍可能写到同一文件。'],
@@ -3628,7 +3831,7 @@ function showReadGuide(){
  $('#reading').innerHTML=`<div class="readGuide">
  <p>主助手用它查会话、任务和执行结果。查询只读，要派发任务则调用 <code>orchestrator_route</code>。</p>
  <dl>
- <dt>找对话</dt><dd><code>sessions</code> 按关键词或 Agent 搜索本机记录。支持 Pi、Claude Code、Codex 和 JoyCode。<br><code>session_log</code> 读取选中对话里的原文片段。</dd>
+ <dt>找对话</dt><dd><code>sessions</code> 按关键词或 Agent 搜索本机记录。本次 Memex 实验使用 FA 整理的 Pi、Claude Code、Codex 和 DSH 记录。<br><code>session_log</code> 读取选中对话里的原文片段。</dd>
  <dt>查关联</dt><dd><code>task_sessions</code> 查一件事由哪个 Agent、哪段会话接手。</dd>
  <dt>看任务</dt><dd><code>tickets</code> 列出任务。<code>ticket</code> 查看指定任务的状态、轮次和文件清单。</dd>
  <dt>看进度</dt><dd><code>task_output</code> 读取最近输出、结果摘要或错误信息。</dd>
@@ -4126,6 +4329,8 @@ function jumpTo(el,behavior){
  if(!el)return;
  const question=el.closest('#faq details');
  if(question)question.open=true;
+ if(el.id==='route-lookup')el=$('#search-path');
+ if(el.id==='memex-results')el=$('#results');
  if(readingArticle&&el.id==='preface')el=el.firstElementChild;
  const rect=el.getBoundingClientRect();
  const offset=pages.includes(el)?(inlineMode?$('#bar').offsetHeight-9:Math.max(0,(innerHeight-rect.height)/2)):$('#bar').offsetHeight+10;
@@ -4195,7 +4400,7 @@ if(!senderOnly){
   if(!id||id==='start'||id==='cover'){jumpTo(cover,'instant');return}
   const old={lost:'hub',session:'hub',desktop:'faq',catalog:'faq',end:'faq',strategy:'trial',routing:'trial',classifier:'trial',ledger:'records',reliability:'queue',parallel:'queue',delivery:'result',takeaway:'finish'};
   const el=document.getElementById(old[id]||id);
-  if(el&&el.matches('.chapter,#dictionary,#faq details,.appPreview,#introPortrait,#signature,#try-model')&&el.getClientRects().length)jumpTo(el,'instant');
+  if(el&&el.matches('.chapter,#dictionary,#faq details,.appPreview,#introPortrait,#signature,#try-model,#route-flow,#route-task,#route-lookup,#memex,#memex-results,#sessions,#results,#search-path,#session-lab')&&el.getClientRects().length)jumpTo(el,'instant');
  };
  window.addEventListener('hashchange',locate);
  sizeStory();
@@ -4471,6 +4676,7 @@ if (!senderOnly) {
  </div>
 </dialog>
 <script src="./product.js"></script>
+<script src="./routing.js"></script>
 <script>
 (() => {
  if (!document.documentElement.hasAttribute('data-article')) return;
