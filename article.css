@@ -10,7 +10,7 @@ html:not([data-article]) .articleOnly{display:none!important}
 [data-article] #narrative .chapter{display:flow-root;margin:0;padding:0;min-height:0;border:none}
 [data-article] #essay .prose{
  width:var(--book);margin:auto;
- color:#211f1b;font:400 var(--body-size)/1.53 var(--serif);
+ color:#211f1b;font:400 var(--body-size)/1.75 var(--serif);
  letter-spacing:normal;text-align:left;overflow-wrap:break-word;
 }
 [data-article] #essay .prose p{font:inherit;margin:1em 0 0;line-break:strict}
@@ -31,7 +31,9 @@ html:not([data-article]) .articleOnly{display:none!important}
 #preface .epigraph figcaption{display:block;margin-top:14px;color:#736559;font:400 clamp(12px,3.5vw,15px)/1.6 var(--serif);text-wrap:balance}
 #preface .epigraph cite{font-style:normal}
 [data-article] #afterword{padding-bottom:96px;display:flow-root}
-[data-article] #afterword p:last-child{font-weight:600}
+[data-article] #afterword p{text-wrap:pretty}
+[data-article] #afterword .phrase{display:inline-block;max-width:100%}
+[data-article] #afterword strong{font-weight:600}
 [data-article] #essay .copy{margin:var(--art-gap) auto;max-width:700px;width:min(92%,700px)}
 [data-article] #essay .copy>:is(.kicker,h2,p,.go,.morningHint),[data-article] #workflowIntro,
 [data-article] #essay #arrival .copy,[data-article] #essay #inbox .copy,[data-article] #essay #hub .copy,
